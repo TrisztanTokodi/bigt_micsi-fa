@@ -1,49 +1,57 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zöld Oázis Faiskola</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardwoods</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-image: url('images/faiskola.png');
+      background-size: 100% 100%; 
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      margin: 0;
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Teljes képernyős háttér keret -->
-    <div class="tree-container">
+  <div class="fejlec">
 
-        <!-- LOMB KORONA / ALMÁK (Fejléc a gombokkal az almák alatt) -->
-        <header class="tree-crown">
-            <h1 class="site-title">Zöld Oázis Faiskola</h1>
-            <nav class="apple-nav">
-                <a href="index.html" class="apple-btn">Főoldal</a>
-                <a href="novenyek.html" class="apple-btn">Növények</a>
-                <a href="rolunk.html" class="apple-btn">Rólunk</a>
+        <div class="bal">
+            <div class="logo">Hardwoods</div>
+            <div class="motto"> ,,Nincs olyan, hogy túl kemény fa!"</div>
+        </div>
+
+        <div class="kozep">
+            <p style="color: #0e3a12; font-weight: bold;">Hardwoods</p>
+            <h1>Üdvözlünk az oldalon!</h1>
+            <p class="bemu">Bemutatkozás</p>
+        </div>
+        
+        <div class="jobb">
+            <nav>
+                <strong>NAVIGÁCIÓS SÁV</strong>
+                <ul>
+                    <li><a href="#fooldal">Főoldal</a></li>
+                    <li><a href="#csomagok">Csomagok</a></li>
+                    <li><a href="#rolunk">Rólunk</a></li>
+                </ul>
             </nav>
-        </header>
+        </div>
 
-        <!-- A TÖRZS MELLETTI DOBOZOK (Ágakként balra és jobbra) -->
-        <main class="tree-content-sides">
-            <div class="side-box left-box">
-                <h2>🌿 Gyökerek és Történet</h2>
-                <p>Családi vállalkozásként indultunk, szeretetből neveljük a fákat.</p>
-            </div>
+    </div>
 
-            <div class="side-box right-box">
-                <h2>🌳 Mit találsz nálunk?</h2>
-                <p>Díszfák, örökzöldek és gyümölcstermők széles választéka.</p>
-            </div>
+    <div class="almak">
+        <div class="alma"><h3>Virágaink</h3></div>
+        <div class="alma"><h3>Fáink</h3></div>
+        <div class="alma"><h3>Növényeink</h3></div>
+    </div>
 
-            <div class="side-box bottom-wide-box">
-                <h2>💡 Miért válassz minket?</h2>
-                <p>Szakmai tanácsadás és garancia az ültetéshez.</p>
-            </div>
-        </main>
-
-        <!-- LÁBLÉC ALUL -->
-        <footer class="tree-roots">
-            <p>&copy; 2026 Zöld Oázis Faiskola | Kertész utca 12.</p>
-        </footer>
-
+    <div class="kozep">
+        <img src="images/fapali.jpg" alt="logo" width="100px" >
     </div>
 
 </body>
