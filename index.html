@@ -17,42 +17,59 @@
   </style>
 </head>
 <body>
+  <div class="jelenet">
 
-  <div class="fejlec">
+    <!-- 3 menüpont az almákban -->
+    <a class="alma" href="#fooldal"  style="left:25.5%; top:7%;">Főoldal</a>
+    <a class="alma" href="#csomagok" style="left:48%;   top:7%;">Csomagok</a>
+    <a class="alma" href="#rolunk"   style="left:69%;   top:5%;">Rólunk</a>
 
-        <div class="bal">
-            <div class="logo">Hardwoods</div>
-            <div class="motto"> ,,Nincs olyan, hogy túl kemény fa!"</div>
-        </div>
-
-        <div class="kozep">
-            <p style="color: #0e3a12; font-weight: bold;">Hardwoods</p>
-            <h1>Üdvözlünk az oldalon!</h1>
-            <p class="bemu">Bemutatkozás</p>
-        </div>
-        
-        <div class="jobb">
-            <nav>
-                <strong>NAVIGÁCIÓS SÁV</strong>
-                <ul>
-                    <li><a href="#fooldal">Főoldal</a></li>
-                    <li><a href="#csomagok">Csomagok</a></li>
-                    <li><a href="#rolunk">Rólunk</a></li>
-                </ul>
-            </nav>
-        </div>
-
+    <!-- Cégnév és mottó a fa törzsén -->
+    <div class="fa-felirat">
+      <div class="cegnev">Hardwoods</div>
+      <div class="motto">„Nincs olyan, hogy túl kemény fa!"</div>
     </div>
 
-    <div class="almak">
-        <div class="alma"><h3>Virágaink</h3></div>
-        <div class="alma"><h3>Fáink</h3></div>
-        <div class="alma"><h3>Növényeink</h3></div>
+    <!-- 3 felhő ikon, kattintásra buborék -->
+    <div class="felho" style="left:18%; top:22%;">
+      <button class="felho-gomb" aria-label="Virágaink">
+        <img src="images/cuki_felho_viragaink.jpg" alt="Virágaink">
+      </button>
+      <div class="buborek">Itt írhatsz a virágokról.</div>
     </div>
 
-    <div class="kozep">
-        <img src="images/fapali.jpg" alt="logo" width="100px" >
+    <div class="felho" style="left:84%; top:36%;">
+      <button class="felho-gomb" aria-label="Fáink">
+        <img src="images/cuki_felho_faink.jpg" alt="Fáink">
+      </button>
+      <div class="buborek">Itt írhatsz a fákról.</div>
     </div>
 
+    <div class="felho" style="left:6%; top:50%;">
+      <button class="felho-gomb" aria-label="Növényeink">
+        <img src="images/cuki_felho_novenyeink.jpg" alt="Növényeink">
+      </button>
+      <div class="buborek">Itt írhatsz a növényekről.</div>
+    </div>
+
+  </div>
+
+  <script>
+    const felhok = document.querySelectorAll('.felho');
+
+    felhok.forEach(felho => {
+      felho.querySelector('.felho-gomb').addEventListener('click', e => {
+        e.stopPropagation();
+        const nyitva = felho.classList.contains('nyitva');
+        felhok.forEach(f => f.classList.remove('nyitva')); // a többit bezárja
+        if (!nyitva) felho.classList.add('nyitva');
+      });
+    });
+
+    // kattintás bárhol máshol bezárja a buborékot
+    document.addEventListener('click', () => {
+      felhok.forEach(f => f.classList.remove('nyitva'));
+    });
+  </script>
 </body>
 </html>
