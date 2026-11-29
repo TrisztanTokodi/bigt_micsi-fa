@@ -29,47 +29,8 @@
       <div class="cegnev">Hardwoods</div>
       <div class="motto">„Nincs olyan, hogy túl kemény fa!"</div>
     </div>
-
-    <!-- 3 felhő ikon, kattintásra buborék -->
-    <div class="felho" style="left:18%; top:22%;">
-      <button class="felho-gomb" aria-label="Virágaink">
-        <img src="images/cuki_felho_viragaink.jpg" alt="Virágaink">
-      </button>
-      <div class="buborek">Itt írhatsz a virágokról.</div>
-    </div>
-
-    <div class="felho" style="left:84%; top:36%;">
-      <button class="felho-gomb" aria-label="Fáink">
-        <img src="images/cuki_felho_faink.jpg" alt="Fáink">
-      </button>
-      <div class="buborek">Itt írhatsz a fákról.</div>
-    </div>
-
-    <div class="felho" style="left:6%; top:50%;">
-      <button class="felho-gomb" aria-label="Növényeink">
-        <img src="images/cuki_felho_novenyeink.jpg" alt="Növényeink">
-      </button>
-      <div class="buborek">Itt írhatsz a növényekről.</div>
-    </div>
-
   </div>
 
-  <script>
-    const felhok = document.querySelectorAll('.felho');
 
-    felhok.forEach(felho => {
-      felho.querySelector('.felho-gomb').addEventListener('click', e => {
-        e.stopPropagation();
-        const nyitva = felho.classList.contains('nyitva');
-        felhok.forEach(f => f.classList.remove('nyitva')); // a többit bezárja
-        if (!nyitva) felho.classList.add('nyitva');
-      });
-    });
-
-    // kattintás bárhol máshol bezárja a buborékot
-    document.addEventListener('click', () => {
-      felhok.forEach(f => f.classList.remove('nyitva'));
-    });
-  </script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="hu">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,7 @@
   <style>
     body {
       background-image: url('images/hatter2.png');
-      background-size: 100% 100%; 
+      background-size: 100% 100%;
       background-repeat: no-repeat;
       background-attachment: fixed;
       min-height: 100vh;
@@ -16,13 +17,14 @@
     }
   </style>
 </head>
+
 <body>
   <div class="jelenet">
 
     <!-- 3 menüpont az almákban -->
-    <a class="alma" href="#fooldal"  style="left:32%; top:6.8%;">Főoldal</a>
+    <a class="alma" href="#fooldal" style="left:32%; top:6.8%;">Főoldal</a>
     <a class="alma" href="novenyek.html" style="left:49.4%;   top:7%;">Növények</a>
-    <a class="alma" href="rolunk.html"   style="left:66.5%;   top:5.3%;">Rólunk</a>
+    <a class="alma" href="rolunk.html" style="left:66.5%;   top:5.3%;">Rólunk</a>
 
     <!-- Cégnév és mottó a fa törzsén -->
     <div class="fa-felirat">
@@ -30,46 +32,153 @@
       <div class="motto">„Nincs olyan, hogy túl kemény fa!"</div>
     </div>
 
-    <!-- 3 felhő ikon, kattintásra buborék -->
+    <!-- 3 felhő ikon, kattintásra teljes képernyős réteg -->
     <div class="felho" style="left:18%; top:22%;">
-      <button class="felho-gomb" aria-label="Virágaink">
-        <img src="images/cuki_felho_viragaink.jpg" alt="Virágaink">
+      <button class="felho-gomb" data-panel="viragaink" aria-label="Virágaink">
+        <img src="images/cuki_felho_viragaink-removebg-preview.png" alt="Virágaink">
       </button>
-      <div class="buborek">Itt írhatsz a virágokról.</div>
     </div>
 
     <div class="felho" style="left:84%; top:36%;">
-      <button class="felho-gomb" aria-label="Fáink">
-        <img src="images/cuki_felho_faink.jpg" alt="Fáink">
+      <button class="felho-gomb" data-panel="faink" aria-label="Fáink">
+        <img src="images/cuki_felho_faink-removebg-preview.png" alt="Fáink">
       </button>
-      <div class="buborek">Itt írhatsz a fákról.</div>
     </div>
 
     <div class="felho" style="left:6%; top:50%;">
-      <button class="felho-gomb" aria-label="Növényeink">
-        <img src="images/cuki_felho_novenyeink.jpg" alt="Növényeink">
+      <button class="felho-gomb" data-panel="novenyeink" aria-label="Növényeink">
+        <img src="images/cuki_felho_novenyeink-removebg-preview.png" alt="Növényeink">
       </button>
-      <div class="buborek">Itt írhatsz a növényekről.</div>
     </div>
 
+        <!-- Titkos kattintható pont a háttéren lévő lyuknál -->
+    <button class="lyuk" id="lyuk-gomb" aria-label="Titkos lyuk"></button>
+
+  </div> <!-- .jelenet vége -->
+
+  <!-- ===== Teljes képernyős rétegek (a .jelenet-en KÍVÜL) ===== -->
+  <!-- TITKOS LYUK -->
+  <div class="overlay" id="lyuk-reteg">
+    <button class="bezar" aria-label="Bezárás">✕</button>
+    <div class="overlay-tartalom lyuk-tartalom">
+      <img class="lyuk-kep" src="images/fapali.jpg" alt="Meglepetés">
+    </div>
+  </div>
+  <!-- FÁINK -->
+  <div class="overlay" id="faink">
+    <button class="bezar" aria-label="Bezárás">✕</button>
+    <div class="overlay-tartalom">
+      <div class="felho-doboz">
+        <div class="felho-szoveg">
+          <h2>Fáink</h2>
+          <p>
+            A Hardwoods faiskolában azokat a fákat neveljük, amelyek generációkon át kitartanak.
+            Tölgy, bükk, juhar, kőris és hárs: erős, hosszú életű lombos fák, amelyek
+            évtizedek múlva is a kertetek büszkeségei lesznek.
+          </p>
+          <p>
+            Minden csemetét türelemmel, helyben nevelünk, így biztosak lehetsz benne,
+            hogy megszokta a hazai éghajlatot. Gyökérballosan és konténerben is kaphatók,
+            ültetési tanáccsal együtt. Mert nincs olyan, hogy túl kemény fa!
+          </p>
+        </div>
+      </div>
+      <div class="galeria">
+        <div class="kep-hely"><span> <img src="images/fa1.jpg" alt="fa1"></span></div>
+        <div class="kep-hely"><span><img src="images/fa2.jpg" alt="fa2"></span></div>
+        <div class="kep-hely"><span><img src="images/fa3.jpg" alt="fa3"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIRÁGAINK -->
+  <div class="overlay" id="viragaink">
+    <button class="bezar" aria-label="Bezárás">✕</button>
+    <div class="overlay-tartalom">
+      <div class="felho-doboz">
+        <div class="felho-szoveg">
+          <h2>Virágaink</h2>
+          <p>
+            Nálunk a virágok nem csak szépek, hanem szívósak is. Évelők, cserjék és
+            kertekbe való dísznövények közül válogathatsz: rózsák, levendulák,
+            hortenziák és még sok más, ami tavasztól őszig színt hoz az udvarodba.
+          </p>
+          <p>
+            Olyan fajtákat tartunk, amelyek nem kényesek: kevés gondozással is
+            megmutatják magukat. Ha nem tudod, mi illik a kerted napos vagy árnyékos
+            sarkába, segítünk kiválasztani!
+          </p>
+        </div>
+      </div>
+      <div class="galeria">
+        <div class="kep-hely"><span><img src="images/virag1.jpg" alt="virag1"></span></div>
+        <div class="kep-hely"><span><img src="images/viraghinata.jpg" alt="virag2"></span></div>
+        <div class="kep-hely"><span><img src="images/virag2.jpg" alt="virag3" style="transform: scale(1.2);" ></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NÖVÉNYEINK -->
+  <div class="overlay" id="novenyeink">
+    <button class="bezar" aria-label="Bezárás">✕</button>
+    <div class="overlay-tartalom">
+      <div class="felho-doboz">
+        <div class="felho-szoveg">
+          <h2>Növényeink</h2>
+          <p>
+            A fák és virágok mellett széles választékot kínálunk díszcserjékből,
+            sövénynövényekből, örökzöldekből és gyümölcsfákból. Legyen szó
+            sövényről, díszkertről vagy konyhakertről, nálunk megtalálod hozzá
+            a megfelelő növényt.
+          </p>
+          <p>
+            Minden növényünk egészséges, gondosan nevelt és válogatott. Gyere el,
+            nézz körül a faiskolában, és kérj tanácsot tőlünk az ültetéshez
+            és a gondozáshoz!
+          </p>
+        </div>
+      </div>
+      <div class="galeria">
+        <div class="kep-hely"><span><img src="images/noveny1.jpg" alt="noveny1"></span></div>
+        <div class="kep-hely"><span><img src="images/noveny2.jpg" alt="noveny2"></span></div>
+        <div class="kep-hely"><span><img src="images/noveny3.jpg" alt="noveny3"></span></div>
+      </div>
+    </div>
   </div>
 
   <script>
-    const felhok = document.querySelectorAll('.felho');
+    const gombok = document.querySelectorAll('.felho-gomb');
+    const retegek = document.querySelectorAll('.overlay');
 
-    felhok.forEach(felho => {
-      felho.querySelector('.felho-gomb').addEventListener('click', e => {
-        e.stopPropagation();
-        const nyitva = felho.classList.contains('nyitva');
-        felhok.forEach(f => f.classList.remove('nyitva')); // a többit bezárja
-        if (!nyitva) felho.classList.add('nyitva');
+    function bezarMind() {
+      retegek.forEach(r => r.classList.remove('nyitva'));
+      document.body.style.overflow = '';
+    }
+
+    gombok.forEach(gomb => {
+      gomb.addEventListener('click', () => {
+        const reteg = document.getElementById(gomb.dataset.panel);
+        reteg.classList.add('nyitva');
+        document.body.style.overflow = 'hidden';
       });
     });
 
-    // kattintás bárhol máshol bezárja a buborékot
-    document.addEventListener('click', () => {
-      felhok.forEach(f => f.classList.remove('nyitva'));
+    document.getElementById('lyuk-gomb').addEventListener('click', () => {
+      document.getElementById('lyuk-reteg').classList.add('nyitva');
+      document.body.style.overflow = 'hidden';
+    });
+
+    retegek.forEach(reteg => {
+      reteg.querySelector('.bezar').addEventListener('click', bezarMind);
+      reteg.addEventListener('click', e => {
+        if (e.target === reteg) bezarMind();
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') bezarMind();
     });
   </script>
 </body>
+
 </html>
