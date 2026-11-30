@@ -135,17 +135,19 @@ body {
   max-width: 720px;
 }
 .felho-szoveg {
+  font-family: italic;
   position: relative;
   isolation: isolate;
-  background: #fff;
+  background: #d0f7d3;
   border-radius: 80px;
-  padding: 50px 60px;
+  padding: 30px 25px;
   text-align: center;
   line-height: 1.6;
   color: #2b2b2b;
 }
 
 .felho-szoveg h2 {
+  font-family: cursive;
   margin: 0 0 15px;
   font-size: clamp(26px, 3.5vw, 40px);
   color: #1f9e4d;
