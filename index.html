@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hu">
 <head>
@@ -9,7 +8,7 @@
   <style>
     body {
       background-image: url('images/hatter3.png');
-      background-size: 100% 100%; 
+      background-size: 100% 100%;
       background-repeat: no-repeat;
       background-attachment: fixed;
       min-height: 100vh;
@@ -21,26 +20,90 @@
   <div class="jelenet">
 
     <!-- 3 menüpont az almákban -->
-    <a class="alma" href="index.html"  style="left:32%; top:6.8%;">Főoldal</a>
-    <a class="alma" href="novenyek.html" style="left:49.4%;   top:7%;">Növények</a>
-    <a class="alma" href="rolunk.html"   style="left:66.5%;   top:5.3%;">Rólunk</a>
+    <a class="alma" href="index.html" style="left:32%; top:6.8%;">Főoldal</a>
+    <a class="alma" href="novenyek.html" style="left:49.4%; top:7%;">Növények</a>
+    <a class="alma" href="rolunk.html" style="left:66.5%; top:5.3%;">Rólunk</a>
 
     <!-- Cégnév és mottó a fa törzsén -->
     <div class="fa-felirat">
       <div class="cegnev">Hardwoods</div>
-      <div class="motto">„Nincs olyan, hogy túl kemény fa!"</div>
+      <div class="motto">„Nincs olyan, hogy túl kemény fa!”</div>
 
+      <!-- Denevér: köszöntés -->
       <div class="felho" style="left:180%; top:-600%;">
-      <button class="felho-gomb" data-panel="viragaink" aria-label="Virágaink">
-        <img src="images/bat.png" alt="Virágaink">
-      </button>
-    </div>
+        <button class="felho-gomb" data-bubi="bubi-denever" aria-label="Denevér">
+          <img src="images/bat.png" alt="Denevér">
+        </button>
+        <div class="bubi" id="bubi-denever">
+          <p>Fenti almákra kattintva tekintsd meg a hard kinálatot, vagy ismerd meg a hard tulajokat!</p>
+        </div>
+      </div>
 
-    <div class="felho" style="left:-70%; top:-400%;">
-      <button class="felho-gomb" data-panel="faink" aria-label="Fáink">
-        <img src="images/owl.png" alt="Fáink">
-      </button>
+      <!-- Bagoly: a cégről -->
+      <div class="felho" style="left:-70%; top:-400%;">
+        <button class="felho-gomb" data-bubi="bubi-bagoly" aria-label="Bagoly">
+          <img src="images/owl.png" alt="Bagoly">
+        </button>
+        <div class="bubi" id="bubi-bagoly">
+          <p>Üdvözlünk a Hardwoods oldalán! A legjobb faiskola ahova valaha beteszed a lábad! Nálunk aztán minden hard dolgot megtalálsz!</p>
+        </div>
+      </div>
+    </div> <!-- fa-felirat vége -->
+
+    <!-- Titkos lyuk: a fa-felirat-on KÍVÜL, a jelenet-ben -->
+    <button class="lyuk" id="lyuk-gomb" aria-label="Titkos lyuk"></button>
+
+  </div> <!-- jelenet vége -->
+
+  <!-- Titkos réteg -->
+  <div class="overlay" id="lyuk-reteg">
+    <button class="bezar" aria-label="Bezárás">✕</button>
+    <div class="overlay-tartalom lyuk-tartalom">
+      <img class="lyuk-kep" src="images/fapali.jpg" alt="Meglepetés">
     </div>
-  
+  </div>
+
+  <script>
+    const retegek = document.querySelectorAll('.overlay');
+    const bubik = document.querySelectorAll('.bubi');
+
+    function bezarMind() {
+      retegek.forEach(r => r.classList.remove('nyitva'));
+      document.body.style.overflow = '';
+    }
+
+    function bezarBubik() {
+      bubik.forEach(b => b.classList.remove('nyitva'));
+    }
+
+    // Bagoly / denevér buborék
+    document.querySelectorAll('[data-bubi]').forEach(gomb => {
+      gomb.addEventListener('click', e => {
+        e.stopPropagation();
+        const bubi = document.getElementById(gomb.dataset.bubi);
+        const voltNyitva = bubi.classList.contains('nyitva');
+        bezarBubik();
+        if (!voltNyitva) bubi.classList.add('nyitva');
+      });
+    });
+    document.addEventListener('click', bezarBubik);
+
+    // Titkos lyuk
+    document.getElementById('lyuk-gomb').addEventListener('click', () => {
+      document.getElementById('lyuk-reteg').classList.add('nyitva');
+      document.body.style.overflow = 'hidden';
+    });
+
+    retegek.forEach(reteg => {
+      reteg.querySelector('.bezar').addEventListener('click', bezarMind);
+      reteg.addEventListener('click', e => {
+        if (e.target === reteg) bezarMind();
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { bezarMind(); bezarBubik(); }
+    });
+  </script>
 </body>
 </html>

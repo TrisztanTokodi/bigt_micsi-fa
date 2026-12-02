@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="hu">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,7 @@
   <style>
     body {
       background-image: url('images/hatter4.png');
-      background-size: 100% 100%; 
+      background-size: 100% 100%;
       background-repeat: no-repeat;
       background-attachment: fixed;
       min-height: 100vh;
@@ -16,21 +17,82 @@
     }
   </style>
 </head>
+
 <body>
   <div class="jelenet">
 
     <!-- 3 menüpont az almákban -->
-    <a class="alma" href="index.html"  style="left:32%; top:6.8%;">Főoldal</a>
+    <a class="alma" href="index.html" style="left:32%; top:6.8%;">Főoldal</a>
     <a class="alma" href="novenyek.html" style="left:49.4%;   top:7%;">Növények</a>
-    <a class="alma" href="rolunk.html"   style="left:66.5%;   top:5.3%;">Rólunk</a>
+    <a class="alma" href="rolunk.html" style="left:66.5%;   top:5.3%;">Rólunk</a>
 
     <!-- Cégnév és mottó a fa törzsén -->
     <div class="fa-felirat">
       <div class="cegnev">Hardwoods</div>
       <div class="motto">„Nincs olyan, hogy túl kemény fa!"</div>
     </div>
+    <button class="lyuk" id="lyuk-gomb" aria-label="Titkos lyuk"></button>
+
+    <!-- Kattintható png -->
+    <button class="kep-gomb" id="kep-gomb" aria-label="Kép megnyitása" style="left:15%; top:82%;">
+      <img src="images/pajta.png" alt="Ikon">
+    </button>
+  </div> 
+
+    <div class="overlay" id="kep-reteg">
+    <button class="bezar" aria-label="Bezárás">✕</button>
+    <div class="overlay-tartalom lyuk-tartalom">
+      <img class="lyuk-kep" src="images/gondnok.jpg" alt="Kép">
+    </div>
   </div>
+  </div>
+
+  <div class="overlay" id="lyuk-reteg">
+    <button class="bezar" aria-label="Bezárás">✕</button>
+    <div class="overlay-tartalom lyuk-tartalom">
+      <img class="lyuk-kep" src="images/fapali.jpg" alt="Meglepetés">
+    </div>
+  </div>
+  <script>
+    const gombok = document.querySelectorAll('.felho-gomb');
+    const retegek = document.querySelectorAll('.overlay');
+
+    function bezarMind() {
+      retegek.forEach(r => r.classList.remove('nyitva'));
+      document.body.style.overflow = '';
+    }
+
+    gombok.forEach(gomb => {
+      gomb.addEventListener('click', () => {
+        const reteg = document.getElementById(gomb.dataset.panel);
+        reteg.classList.add('nyitva');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    document.getElementById('lyuk-gomb').addEventListener('click', () => {
+      document.getElementById('lyuk-reteg').classList.add('nyitva');
+      document.body.style.overflow = 'hidden';
+    });
+
+        document.getElementById('kep-gomb').addEventListener('click', () => {
+      document.getElementById('kep-reteg').classList.add('nyitva');
+      document.body.style.overflow = 'hidden';
+    });
+
+    retegek.forEach(reteg => {
+      reteg.querySelector('.bezar').addEventListener('click', bezarMind);
+      reteg.addEventListener('click', e => {
+        if (e.target === reteg) bezarMind();
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') bezarMind();
+    });
+  </script>
 
 
 </body>
+
 </html>
