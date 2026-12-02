@@ -23,8 +23,8 @@
 
     <!-- 3 menüpont az almákban -->
     <a class="alma" href="index.html" style="left:32%; top:6.8%;">Főoldal</a>
-    <a class="alma" href="novenyek.html" style="left:49.4%;   top:7%;">Növények</a>
-    <a class="alma" href="rolunk.html" style="left:66.5%;   top:5.3%;">Rólunk</a>
+    <a class="alma" href="novenyek.html" style="left:49.4%; top:7%;">Növények</a>
+    <a class="alma" href="rolunk.html" style="left:66.5%; top:5.3%;">Rólunk</a>
 
     <!-- Cégnév és mottó a fa törzsén -->
     <div class="fa-felirat">
@@ -33,18 +33,25 @@
     </div>
     <button class="lyuk" id="lyuk-gomb" aria-label="Titkos lyuk"></button>
 
-    <!-- Kattintható png -->
-    <button class="kep-gomb" id="kep-gomb" aria-label="Kép megnyitása" style="left:15%; top:82%;">
-      <img src="images/pajta.png" alt="Ikon">
-    </button>
-  </div> 
+    <!-- Bal oldali ember -->
+    <button type="button" class="figura-pont bal-ember" data-kep="images\bigt.jpg" 
+    data-szoveg="Tokodi Trisztán 
+    A természet mindig is fontos pont volt az életében, kiskora óta gondoskodott róla, hogy a növények megfelelő vödör vizes öntözést kapjanak.
+    Létrehozta ezt az oldalt hogy támogassa a természetet, a weboldal fő kódolója és agya." aria-label="Bal oldali figura"></button>
 
-    <div class="overlay" id="kep-reteg">
-    <button class="bezar" aria-label="Bezárás">✕</button>
-    <div class="overlay-tartalom lyuk-tartalom">
-      <img class="lyuk-kep" src="images/gondnok.jpg" alt="Kép">
-    </div>
+    <!-- Jobb oldali ember -->
+    <button type="button" class="figura-pont jobb-ember" data-kep="images\micsi.jpg" 
+    data-szoveg="Ujhegyi Milán
+    Az állatvilág legnagyobb szeretője, sokszor úgy érzi ő maga is közéjük tartozik nagy szeretete miatt.
+    Az oldal kigondolója és ötletgazdája." aria-label="Jobb oldali figura"></button>
+
   </div>
+
+  <!-- Felugró fül (kép + kis szöveg) -->
+  <div id="hatter-ful" class="hatter-ful" aria-hidden="true">
+    <button type="button" class="ful-bezar" aria-label="Bezárás">&times;</button>
+    <img src="bal.jpg" alt="Felbukkanó kép">
+    <p class="ful-szoveg">Ide jön a kis kísérőszöveg a képhez.</p>
   </div>
 
   <div class="overlay" id="lyuk-reteg">
@@ -53,6 +60,7 @@
       <img class="lyuk-kep" src="images/fapali.jpg" alt="Meglepetés">
     </div>
   </div>
+
   <script>
     const gombok = document.querySelectorAll('.felho-gomb');
     const retegek = document.querySelectorAll('.overlay');
@@ -75,11 +83,6 @@
       document.body.style.overflow = 'hidden';
     });
 
-        document.getElementById('kep-gomb').addEventListener('click', () => {
-      document.getElementById('kep-reteg').classList.add('nyitva');
-      document.body.style.overflow = 'hidden';
-    });
-
     retegek.forEach(reteg => {
       reteg.querySelector('.bezar').addEventListener('click', bezarMind);
       reteg.addEventListener('click', e => {
@@ -90,9 +93,44 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') bezarMind();
     });
+
+    const ful = document.getElementById("hatter-ful");
+    const fulKep = ful.querySelector("img");
+    const fulSzoveg = ful.querySelector(".ful-szoveg");
+    const bezarGomb = ful.querySelector(".ful-bezar");
+    const pontok = document.querySelectorAll(".figura-pont");
+
+    pontok.forEach((pont) => {
+      pont.addEventListener("click", (e) => {
+        e.stopPropagation();
+
+        fulKep.src = pont.dataset.kep;
+        fulSzoveg.textContent = pont.dataset.szoveg;
+        ful.classList.add("aktiv");
+
+        const fulSzelesseg = ful.offsetWidth || 240;
+        const fulMagassag = ful.offsetHeight || 220;
+        const margo = 12;
+
+        const bal = Math.min(Math.max(margo, e.clientX + 10), window.innerWidth - fulSzelesseg - margo);
+        const teto = Math.min(Math.max(margo, e.clientY - fulMagassag - 10), window.innerHeight - fulMagassag - margo);
+
+        ful.style.left = `${bal}px`;
+        ful.style.top = `${Math.max(margo, teto)}px`;
+      });
+    });
+
+    bezarGomb.addEventListener("click", (e) => {
+      e.stopPropagation();
+      ful.classList.remove("aktiv");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!ful.contains(e.target)) {
+        ful.classList.remove("aktiv");
+      }
+    });
   </script>
-
-
 </body>
 
 </html>

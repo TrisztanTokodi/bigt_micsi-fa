@@ -78,16 +78,30 @@
           </p>
           <p>
             Minden csemetét türelemmel, helyben nevelünk, így biztosak lehetsz benne,
-            hogy megszokta a hazai éghajlatot. Gyökérballosan és konténerben is kaphatók,
-            ültetési tanáccsal együtt. Mert nincs olyan, hogy túl kemény fa!
+            hogy megszokta a hazai éghajlatot. Mert nincs olyan, hogy túl kemény fa!
           </p>
+          <h3>Példák:</h3>
         </div>
       </div>
-      <div class="galeria">
-        <div class="kep-hely"><span> <img src="images/fa1.jpg" alt="fa1"></span></div>
-        <div class="kep-hely"><span><img src="images/fa2.jpg" alt="fa2"></span></div>
-        <div class="kep-hely"><span><img src="images/fa3.jpg" alt="fa3" style="transform: scale(1.2);"> </span></div>
-      </div>
+  <div class="galeria">
+      <!-- 1. KÉP -->
+  <div class="kep-hely">
+    <img src="images/fa1.jpg" alt="Növény 1">
+    <span class="buborek">Kicsi de szőrős fa</span>
+  </div>
+
+  <!-- 2. KÉP -->
+  <div class="kep-hely">
+    <img src="images/fa2.jpg" alt="Növény 2">
+    <span class="buborek">VIGYÁZZ VELE!</span>
+  </div>
+
+  <!-- 3. KÉP -->
+  <div class="kep-hely">
+    <img src="images/fa3.jpg" alt="Növény 3">
+    <span class="buborek">Sakura fa</span>
+  </div>
+  </div>
     </div>
   </div>
 
@@ -108,13 +122,28 @@
             megmutatják magukat. Ha nem tudod, mi illik a kerted napos vagy árnyékos
             sarkába, segítünk kiválasztani!
           </p>
+          <h3>Példák:</h3>
         </div>
       </div>
-      <div class="galeria">
-        <div class="kep-hely"><span><img src="images/virag1.jpg" alt="virag1"></span></div>
-        <div class="kep-hely"><span><img src="images/viraghinata.jpg" alt="virag2"></span></div>
-        <div class="kep-hely"><span><img src="images/virag2.jpg" alt="virag3" style="transform: scale(1.2);" ></span></div>
-      </div>
+  <div class="galeria">
+      <!-- 1. KÉP -->
+  <div class="kep-hely">
+    <img src="images/virag1.jpg" alt="Növény 1">
+    <span class="buborek">Fehér milla-kamilla</span>
+  </div>
+
+  <!-- 2. KÉP -->
+  <div class="kep-hely">
+    <img src="images/viraghinata.jpg" alt="Növény 2">
+    <span class="buborek">Beauty with the beauties</span>
+  </div>
+
+  <!-- 3. KÉP -->
+  <div class="kep-hely">
+    <img src="images/virag2.jpg" alt="Növény 3">
+    <span class="buborek">Méhecskék kedvenc üdülője</span>
+  </div>
+  </div>
     </div>
   </div>
 
@@ -136,15 +165,89 @@
             nézz körül a faiskolában, és kérj tanácsot tőlünk az ültetéshez
             és a gondozáshoz!
           </p>
+          <h3>Példák:</h3>
         </div>
       </div>
-      <div class="galeria">
-        <div class="kep-hely"><span><img src="images/noveny1.jpg" alt="noveny1"></span></div>
-        <div class="kep-hely"><span><img src="images/noveny2.jpg" alt="noveny2"></span></div>
-        <div class="kep-hely"><span><img src="images/noveny3.jpg" alt="noveny3"></span></div>
-      </div>
+  <div class="galeria">
+
+  <!-- 1. KÉP -->
+  <div class="kep-hely">
+    <img src="images/noveny1.jpg" alt="Növény 1">
+    <span class="buborek">Nagyon special szobanövény</span>
+  </div>
+
+  <!-- 2. KÉP -->
+  <div class="kep-hely">
+    <img src="images/noveny2.jpg" alt="Növény 2">
+    <span class="buborek">Lágy, de sármos zöld pipa</span>
+  </div>
+
+  <!-- 3. KÉP -->
+  <div class="kep-hely">
+    <img src="images/noveny3.jpg" alt="Növény 3">
+    <span class="buborek">FeetSlayer3000</span>
+  </div>
+
+</div>
     </div>
   </div>
+
+
+
+  <!-- Pajta gomb a Növények oldalon -->
+<button type="button" class="kep-gomb" id="rendeles-gomb" aria-label="Megrendelési űrlap megnyitása" style="left:15%; top:82%;">
+  <img src="images/pajta.png" alt="Pajta">
+</button>
+
+<!-- Nagy felugró űrlap ablak -->
+<div class="overlay" id="rendeles-reteg" aria-hidden="true">
+  <button type="button" class="bezar" aria-label="Bezárás">✕</button>
+
+  <div class="rendeles-ablak" role="dialog" aria-modal="true" aria-labelledby="rendeles-cim">
+    <h2 id="rendeles-cim">Megrendelés a Hardwoods-tól</h2>
+    <p class="rendeles-alcim">Válaszd ki, mit szeretnél, és töltsd ki az adataidat!</p>
+
+    <form id="rendeles-urlap" class="rendeles-urlap">
+      <div class="urlap-mezok">
+        <div class="mezo">
+          <label for="nev">Név *</label>
+          <input type="text" id="nev" name="nev" placeholder="Pl. Kovács Anna" required>
+        </div>
+
+        <div class="mezo">
+          <label for="email">E-mail cím *</label>
+          <input type="email" id="email" name="email" placeholder="pelda@email.hu" required>
+        </div>
+      </div>
+
+      <div class="mezo">
+        <label>Mit szeretnél rendelni? *</label>
+        <div class="valaszto-sor">
+          <label class="valaszto-kartya">
+            <input type="radio" name="tipus" value="Növény" checked>
+            <span>🌿 Növény</span>
+          </label>
+          <label class="valaszto-kartya">
+            <input type="radio" name="tipus" value="Fa">
+            <span>🌳 Fa</span>
+          </label>
+          <label class="valaszto-kartya">
+            <input type="radio" name="tipus" value="Virág">
+            <span>🌸 Virág</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="mezo">
+        <label for="megrendeles">Megrendelés (fajta, darabszám, részletek) *</label>
+        <textarea id="megrendeles" name="megrendeles" rows="4" placeholder="Pl. 2 db FeetSlayer3000, 1 db Beauty with the beauties stb." required></textarea>
+      </div>
+
+      <button type="submit" class="kuldes-gomb">Megrendelés elküldése</button>
+      <p id="rendeles-visszajelzes" class="rendeles-visszajelzes" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
 
   <script>
     const gombok = document.querySelectorAll('.felho-gomb');
@@ -178,6 +281,49 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') bezarMind();
     });
+
+
+
+  const rendelesGomb = document.getElementById("rendeles-gomb");
+  const rendelesReteg = document.getElementById("rendeles-reteg");
+  const rendelesUrlap = document.getElementById("rendeles-urlap");
+  const visszajelzes = document.getElementById("rendeles-visszajelzes");
+
+  function nyitRendeles() {
+    rendelesReteg.classList.add("nyitva");
+    rendelesReteg.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function zarRendeles() {
+    rendelesReteg.classList.remove("nyitva");
+    rendelesReteg.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  rendelesGomb.addEventListener("click", nyitRendeles);
+
+  rendelesReteg.querySelector(".bezar").addEventListener("click", zarRendeles);
+  rendelesReteg.addEventListener("click", (e) => {
+    if (e.target === rendelesReteg) zarRendeles();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && rendelesReteg.classList.contains("nyitva")) {
+      zarRendeles();
+    }
+  });
+
+  rendelesUrlap.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const adat = new FormData(rendelesUrlap);
+    const nev = adat.get("nev");
+    const tipus = adat.get("tipus");
+
+    visszajelzes.textContent = `Köszönjük, ${nev}! A(z) "${tipus}" kategóriájú megrendelésedet rögzítettük.`;
+    rendelesUrlap.reset();
+  });
+
   </script>
 </body>
 
